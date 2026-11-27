@@ -5,6 +5,7 @@
   "main": "server.js",
   "private": true,
   "scripts": {
+    "seed": "node src/db/demo-data.js",
     "start": "node server.js",
     "dev": "node --watch server.js"
   },

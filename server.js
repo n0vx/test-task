@@ -4,6 +4,7 @@ const path = require('path');
 const express = require('express');
 const { openDb } = require('./src/db/connection');
 const referencesRouter = require('./src/routes/references');
+const employeesRouter = require('./src/routes/employees');
 
 function createApp(db) {
   const app = express();
@@ -11,6 +12,7 @@ function createApp(db) {
 
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
   app.use('/api', referencesRouter(db));
+  app.use('/api/employees', employeesRouter(db));
   app.use('/api', (req, res) => res.status(404).json({ error: 'Маршрут не найден' }));
 
   app.use(express.static(path.join(__dirname, 'public')));
