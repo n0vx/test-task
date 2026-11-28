@@ -2,6 +2,7 @@
 
 const { Router } = require('express');
 const { createEmployeesRepo } = require('../db/employees.repo');
+const { validateEmployee } = require('../validators');
 
 /** Приводит параметр пути/запроса к положительному целому или null. */
 function parseId(value) {
@@ -29,6 +30,40 @@ function employeesRouter(db) {
     const employee = id && repo.get(id);
     if (!employee) return res.status(404).json({ error: 'Сотрудник не найден' });
     return res.json(employee);
+  });
+
+  /** Проверка данных из тела запроса; при ошибках сама отвечает 422 и возвращает null. */
+  function parseBody(req, res) {
+    const { value, errors } = validateEmployee(req.body);
+    if (!Object.keys(errors).length) {
+      if (!repo.departmentExists(value.department_id)) errors.department_id = 'Отдел не найден';
+      if (!repo.positionExists(value.position_id)) errors.position_id = 'Должность не найдена';
+    }
+    if (Object.keys(errors).length) {
+      res.status(422).json({ error: 'Проверьте правильность заполнения формы', fields: errors });
+      return null;
+    }
+    return value;
+  }
+
+  function respondSaveError(err, res) {
+    if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') {
+      return res.status(409).json({
+        error: 'Сотрудник с такими паспортными данными уже есть в базе',
+        fields: { passport: 'Такой паспорт уже зарегистрирован' },
+      });
+    }
+    throw err;
+  }
+
+  router.post('/', (req, res) => {
+    const value = parseBody(req, res);
+    if (!value) return undefined;
+    try {
+      return res.status(201).json(repo.create(value));
+    } catch (err) {
+      return respondSaveError(err, res);
+    }
   });
 
   return router;

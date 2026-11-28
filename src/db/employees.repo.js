@@ -75,9 +75,46 @@ function createEmployeesRepo(db) {
     return db.prepare(sql).all(...params).map(toDto);
   }
 
+  const departmentExistsStmt = db.prepare('SELECT 1 FROM departments WHERE id = ?');
+  const positionExistsStmt = db.prepare('SELECT 1 FROM positions WHERE id = ?');
+
+  const departmentExists = (id) => Boolean(departmentExistsStmt.get(id));
+  const positionExists = (id) => Boolean(positionExistsStmt.get(id));
+
+  const insertStmt = db.prepare(`
+    INSERT INTO employees (
+      last_name, first_name, middle_name, full_name_lower, birth_date, passport, phone, email,
+      address, department_id, position_id, salary, hire_date
+    ) VALUES (
+      @last_name, @first_name, @middle_name, @full_name_lower, @birth_date, @passport, @phone, @email,
+      @address, @department_id, @position_id, @salary, @hire_date
+    )`);
+
+  function create(data) {
+    const info = insertStmt.run({
+      last_name: data.last_name,
+      first_name: data.first_name,
+      middle_name: data.middle_name,
+      full_name_lower: fullNameLower(data),
+      birth_date: data.birth_date,
+      passport: data.passport,
+      phone: data.phone,
+      email: data.email,
+      address: data.address,
+      department_id: data.department_id,
+      position_id: data.position_id,
+      salary: data.salary,
+      hire_date: data.hire_date,
+    });
+    return get(info.lastInsertRowid);
+  }
+
   return {
     get,
     list,
+    create,
+    departmentExists,
+    positionExists,
   };
 }
 
