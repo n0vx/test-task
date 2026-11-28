@@ -34,3 +34,10 @@ export function formatPhone(digits) {
 export function formatMoney(value) {
   return rub.format(value);
 }
+
+/** Сегодняшняя дата (локальная) в формате YYYY-MM-DD. */
+export function todayIso() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}

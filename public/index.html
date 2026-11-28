@@ -34,6 +34,7 @@
 
     <div class="table-head">
       <span id="counter" class="counter" aria-live="polite"></span>
+      <button id="add-btn" class="btn btn-primary" type="button">+ Новый сотрудник</button>
     </div>
 
     <div class="table-wrap">
@@ -56,6 +57,81 @@
     </div>
   </main>
 
+  <dialog id="employee-dialog" aria-labelledby="employee-dialog-title">
+    <form id="employee-form" class="dialog-body" novalidate>
+      <h2 id="employee-dialog-title">Новый сотрудник</h2>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Фамилия <span class="req">*</span></span>
+          <input class="control" name="last_name" maxlength="50" autocomplete="off">
+          <small class="error" data-error-for="last_name"></small>
+        </label>
+        <label class="field">
+          <span>Имя <span class="req">*</span></span>
+          <input class="control" name="first_name" maxlength="50" autocomplete="off">
+          <small class="error" data-error-for="first_name"></small>
+        </label>
+        <label class="field">
+          <span>Отчество</span>
+          <input class="control" name="middle_name" maxlength="50" autocomplete="off">
+          <small class="error" data-error-for="middle_name"></small>
+        </label>
+        <label class="field">
+          <span>Дата рождения <span class="req">*</span></span>
+          <input class="control" type="date" name="birth_date" min="1900-01-01">
+          <small class="error" data-error-for="birth_date"></small>
+        </label>
+        <label class="field">
+          <span>Серия и номер паспорта <span class="req">*</span></span>
+          <input class="control" name="passport" inputmode="numeric" placeholder="00 00 000000" autocomplete="off">
+          <small class="error" data-error-for="passport"></small>
+        </label>
+        <label class="field">
+          <span>Телефон <span class="req">*</span></span>
+          <input class="control" type="tel" name="phone" placeholder="+7 (900) 000-00-00" autocomplete="off">
+          <small class="error" data-error-for="phone"></small>
+        </label>
+        <label class="field wide">
+          <span>Email</span>
+          <input class="control" type="email" name="email" maxlength="100" placeholder="name@example.com" autocomplete="off">
+          <small class="error" data-error-for="email"></small>
+        </label>
+        <label class="field wide">
+          <span>Адрес проживания <span class="req">*</span></span>
+          <input class="control" name="address" maxlength="255" placeholder="Город, улица, дом, квартира" autocomplete="off">
+          <small class="error" data-error-for="address"></small>
+        </label>
+        <label class="field">
+          <span>Отдел <span class="req">*</span></span>
+          <select class="control" name="department_id"></select>
+          <small class="error" data-error-for="department_id"></small>
+        </label>
+        <label class="field">
+          <span>Должность <span class="req">*</span></span>
+          <select class="control" name="position_id"></select>
+          <small class="error" data-error-for="position_id"></small>
+        </label>
+        <label class="field">
+          <span>Размер зарплаты, ₽ <span class="req">*</span></span>
+          <input class="control" type="number" name="salary" min="0" step="0.01" inputmode="decimal">
+          <small class="error" data-error-for="salary"></small>
+        </label>
+        <label class="field">
+          <span>Дата приема на работу <span class="req">*</span></span>
+          <input class="control" type="date" name="hire_date" min="1900-01-01">
+          <small class="error" data-error-for="hire_date"></small>
+        </label>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close>Отмена</button>
+        <button class="btn btn-primary" type="submit" id="employee-submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
 
 
   <script type="module" src="js/app.js"></script>

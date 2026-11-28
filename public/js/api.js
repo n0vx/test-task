@@ -20,6 +20,8 @@ async function request(url, options = {}) {
   return data;
 }
 
+const json = (method, body) => ({ method, body: JSON.stringify(body) });
+
 export const api = {
   departments: () => request('/api/departments'),
   positions: () => request('/api/positions'),
@@ -33,4 +35,5 @@ export const api = {
     const qs = query.toString();
     return request(`/api/employees${qs ? `?${qs}` : ''}`);
   },
+  createEmployee: (data) => request('/api/employees', json('POST', data)),
 };

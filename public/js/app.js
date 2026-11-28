@@ -2,6 +2,7 @@ import { api } from './api.js';
 import { renderTable } from './table.js';
 import { showToast } from './toast.js';
 import { initFilters } from './filters.js';
+import { initForm } from './form.js';
 
 const tbody = document.querySelector('#employees-body');
 const counter = document.querySelector('#counter');
@@ -38,6 +39,16 @@ async function init() {
       loadEmployees();
     },
   });
+
+  const form = initForm({
+    departments,
+    positions,
+    onSaved: (employee, action) => {
+      showToast(action === 'created' ? `Сотрудник добавлен: ${employee.full_name}` : 'Изменения сохранены');
+      loadEmployees();
+    },
+  });
+  document.querySelector('#add-btn').addEventListener('click', form.openCreate);
 
   await loadEmployees();
 }
