@@ -1,6 +1,7 @@
 import { api } from './api.js';
 import { renderTable } from './table.js';
 import { showToast } from './toast.js';
+import { initFilters } from './filters.js';
 
 const tbody = document.querySelector('#employees-body');
 const counter = document.querySelector('#counter');
@@ -28,6 +29,15 @@ async function loadEmployees() {
 
 async function init() {
   const [departments, positions] = await Promise.all([api.departments(), api.positions()]);
+
+  initFilters({
+    departments,
+    positions,
+    onChange: (filters) => {
+      state.filters = filters;
+      loadEmployees();
+    },
+  });
 
   await loadEmployees();
 }

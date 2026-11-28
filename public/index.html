@@ -16,6 +16,21 @@
   </header>
 
   <main class="container">
+    <section class="toolbar" aria-label="Фильтры и поиск">
+      <input id="search" class="control search" type="search" placeholder="Поиск по ФИО" aria-label="Поиск по ФИО" autocomplete="off">
+      <select id="filter-department" class="control" aria-label="Отдел">
+        <option value="">Все отделы</option>
+      </select>
+      <select id="filter-position" class="control" aria-label="Должность">
+        <option value="">Все должности</option>
+      </select>
+      <select id="filter-status" class="control" aria-label="Статус">
+        <option value="">Все сотрудники</option>
+        <option value="active">Работают</option>
+        <option value="fired">Уволенные</option>
+      </select>
+      <button id="filters-reset" class="btn" type="button">Сбросить</button>
+    </section>
 
     <div class="table-head">
       <span id="counter" class="counter" aria-live="polite"></span>
