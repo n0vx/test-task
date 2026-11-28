@@ -1,0 +1,35 @@
+import { api } from './api.js';
+import { renderTable } from './table.js';
+import { showToast } from './toast.js';
+
+const tbody = document.querySelector('#employees-body');
+const counter = document.querySelector('#counter');
+
+const state = { employees: [], filters: {} };
+let requestSeq = 0;
+
+function renderCounter(employees) {
+  const fired = employees.filter((e) => e.is_fired).length;
+  counter.textContent = `Сотрудников: ${employees.length}${fired ? ` · из них уволено: ${fired}` : ''}`;
+}
+
+async function loadEmployees() {
+  const seq = ++requestSeq; // на случай, если ответы придут не по порядку
+  try {
+    const employees = await api.listEmployees(state.filters);
+    if (seq !== requestSeq) return;
+    state.employees = employees;
+    renderTable(tbody, employees);
+    renderCounter(employees);
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+async function init() {
+  const [departments, positions] = await Promise.all([api.departments(), api.positions()]);
+
+  await loadEmployees();
+}
+
+init().catch((err) => showToast(err.message || 'Не удалось загрузить данные', 'error'));
