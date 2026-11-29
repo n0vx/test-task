@@ -21,6 +21,7 @@ function renderRow(e) {
       <td>
         <div class="actions">
           <button type="button" class="btn btn-sm" data-action="edit" ${fired ? 'disabled title="Сотрудник уволен — редактирование заблокировано"' : ''}>Изменить</button>
+          <button type="button" class="btn btn-sm btn-danger" data-action="fire" ${fired ? 'disabled title="Сотрудник уже уволен"' : ''}>Уволить</button>
         </div>
       </td>
     </tr>`;

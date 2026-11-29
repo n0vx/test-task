@@ -37,4 +37,5 @@ export const api = {
   },
   createEmployee: (data) => request('/api/employees', json('POST', data)),
   updateEmployee: (id, data) => request(`/api/employees/${id}`, json('PUT', data)),
+  fireEmployee: (id, firedDate) => request(`/api/employees/${id}/fire`, json('POST', { fired_date: firedDate })),
 };

@@ -134,6 +134,23 @@
     </form>
   </dialog>
 
+  <dialog id="fire-dialog" aria-labelledby="fire-dialog-title">
+    <form id="fire-form" class="dialog-body" method="dialog">
+      <h2 id="fire-dialog-title">Увольнение сотрудника</h2>
+      <p>Уволить сотрудника <strong id="fire-name"></strong>? Он останется в таблице с меткой «Уволен», а его данные нельзя будет изменить.</p>
+
+      <label class="field">
+        <span>Дата увольнения</span>
+        <input class="control" type="date" name="fired_date" required>
+      </label>
+      <p id="fire-error" class="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close>Отмена</button>
+        <button class="btn btn-danger-solid" type="submit">Уволить</button>
+      </div>
+    </form>
+  </dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>

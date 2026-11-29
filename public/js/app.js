@@ -3,6 +3,7 @@ import { renderTable } from './table.js';
 import { showToast } from './toast.js';
 import { initFilters } from './filters.js';
 import { initForm } from './form.js';
+import { initFire } from './fire.js';
 
 const tbody = document.querySelector('#employees-body');
 const counter = document.querySelector('#counter');
@@ -50,6 +51,13 @@ async function init() {
   });
   document.querySelector('#add-btn').addEventListener('click', form.openCreate);
 
+  const fire = initFire({
+    onFired: (employee) => {
+      showToast(`Сотрудник уволен: ${employee.full_name}`);
+      loadEmployees();
+    },
+  });
+
   tbody.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
@@ -59,6 +67,7 @@ async function init() {
     if (!employee) return;
 
     if (button.dataset.action === 'edit') form.openEdit(employee);
+    if (button.dataset.action === 'fire') fire.open(employee);
   });
 
   await loadEmployees();
