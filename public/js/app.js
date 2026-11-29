@@ -50,6 +50,17 @@ async function init() {
   });
   document.querySelector('#add-btn').addEventListener('click', form.openCreate);
 
+  tbody.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+
+    const id = Number(button.closest('tr').dataset.id);
+    const employee = state.employees.find((e) => e.id === id);
+    if (!employee) return;
+
+    if (button.dataset.action === 'edit') form.openEdit(employee);
+  });
+
   await loadEmployees();
 }
 

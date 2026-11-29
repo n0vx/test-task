@@ -36,4 +36,5 @@ export const api = {
     return request(`/api/employees${qs ? `?${qs}` : ''}`);
   },
   createEmployee: (data) => request('/api/employees', json('POST', data)),
+  updateEmployee: (id, data) => request(`/api/employees/${id}`, json('PUT', data)),
 };

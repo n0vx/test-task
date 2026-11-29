@@ -309,5 +309,14 @@ dialog::backdrop {
   margin-top: 20px;
 }
 
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 13px;
+}
 
 

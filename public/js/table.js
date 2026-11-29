@@ -18,6 +18,11 @@ function renderRow(e) {
       <td>${escapeHtml(e.position)}</td>
       <td class="num">${formatMoney(e.salary)}</td>
       <td class="nowrap">${formatDate(e.hire_date)}</td>
+      <td>
+        <div class="actions">
+          <button type="button" class="btn btn-sm" data-action="edit" ${fired ? 'disabled title="Сотрудник уволен — редактирование заблокировано"' : ''}>Изменить</button>
+        </div>
+      </td>
     </tr>`;
 }
 

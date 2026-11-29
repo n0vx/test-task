@@ -1,6 +1,7 @@
 import { api } from './api.js';
 import { attachMask } from './masks.js';
 import { todayIso } from './format.js';
+import { formatPassport, formatPhone } from './format.js';
 
 const REQUIRED_MESSAGES = {
   last_name: 'Укажите фамилию',
@@ -47,6 +48,7 @@ export function initForm({ departments, positions, onSaved }) {
   const title = document.querySelector('#employee-dialog-title');
   const submit = document.querySelector('#employee-submit');
   const formError = document.querySelector('#form-error');
+  let editingId = null;
 
   fillSelect(form.elements.department_id, departments);
   fillSelect(form.elements.position_id, positions);
@@ -68,12 +70,29 @@ export function initForm({ departments, positions, onSaved }) {
   function openCreate() {
     form.reset();
     setErrors();
+    editingId = null;
     title.textContent = 'Новый сотрудник';
     dialog.showModal();
     form.elements.last_name.focus();
   }
 
+  function openEdit(employee) {
+    openCreate();
+    editingId = employee.id;
+    title.textContent = `Редактирование: ${employee.full_name}`;
+
+    for (const name of [
+      'last_name', 'first_name', 'middle_name', 'birth_date', 'email', 'address',
+      'department_id', 'position_id', 'salary', 'hire_date',
+    ]) {
+      form.elements[name].value = employee[name] ?? '';
+    }
+    form.elements.passport.value = formatPassport(employee.passport);
+    form.elements.phone.value = formatPhone(employee.phone);
+  }
+
   async function save(data) {
+    if (editingId) return { saved: await api.updateEmployee(editingId, data), action: 'updated' };
     return { saved: await api.createEmployee(data), action: 'created' };
   }
 
@@ -116,5 +135,6 @@ export function initForm({ departments, positions, onSaved }) {
 
   return {
     openCreate,
+    openEdit,
   };
 }
