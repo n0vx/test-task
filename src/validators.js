@@ -133,6 +133,27 @@ function validateEmployee(body = {}) {
   return { value, errors };
 }
 
+/**
+ * Проверяет дату увольнения (по умолчанию — сегодня).
+ * Дата не может быть раньше приема на работу или в будущем.
+ */
+function validateFire(body = {}, employee) {
+  const errors = {};
+  const today = todayIso();
+  const firedDate = clean(body.fired_date) || today;
+
+  if (!isIsoDate(firedDate)) {
+    errors.fired_date = 'Укажите корректную дату увольнения';
+  } else if (firedDate > today) {
+    errors.fired_date = 'Дата увольнения не может быть в будущем';
+  } else if (firedDate < employee.hire_date) {
+    errors.fired_date = 'Дата увольнения не может быть раньше даты приема на работу';
+  }
+
+  return { value: { fired_date: firedDate }, errors };
+}
+
 module.exports = {
   validateEmployee,
+  validateFire,
 };

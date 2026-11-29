@@ -3,6 +3,7 @@
 const { Router } = require('express');
 const { createEmployeesRepo } = require('../db/employees.repo');
 const { validateEmployee } = require('../validators');
+const { validateFire } = require('../validators');
 
 /** Приводит параметр пути/запроса к положительному целому или null. */
 function parseId(value) {
@@ -81,6 +82,19 @@ function employeesRouter(db) {
     } catch (err) {
       return respondSaveError(err, res);
     }
+  });
+
+  router.post('/:id/fire', (req, res) => {
+    const id = parseId(req.params.id);
+    const current = id && repo.get(id);
+    if (!current) return res.status(404).json({ error: 'Сотрудник не найден' });
+    if (current.is_fired) return res.status(409).json({ error: 'Сотрудник уже уволен' });
+
+    const { value, errors } = validateFire(req.body, current);
+    if (Object.keys(errors).length) {
+      return res.status(422).json({ error: 'Проверьте дату увольнения', fields: errors });
+    }
+    return res.json(repo.fire(id, value.fired_date));
   });
 
   return router;

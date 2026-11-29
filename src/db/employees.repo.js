@@ -140,6 +140,16 @@ function createEmployeesRepo(db) {
     return info.changes ? get(id) : null;
   }
 
+  const fireStmt = db.prepare(`
+    UPDATE employees SET is_fired = 1, fired_date = @fired_date, updated_at = datetime('now')
+    WHERE id = @id AND is_fired = 0`);
+
+  /** Увольнение: строка остается в таблице, меняются только флаг и дата. */
+  function fire(id, firedDate) {
+    const info = fireStmt.run({ id, fired_date: firedDate });
+    return info.changes ? get(id) : null;
+  }
+
   return {
     get,
     list,
@@ -147,6 +157,7 @@ function createEmployeesRepo(db) {
     departmentExists,
     positionExists,
     update,
+    fire,
   };
 }
 
