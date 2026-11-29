@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "seed": "node src/db/demo-data.js",
+    "test": "node --test",
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
