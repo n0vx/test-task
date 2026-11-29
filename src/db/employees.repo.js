@@ -109,12 +109,44 @@ function createEmployeesRepo(db) {
     return get(info.lastInsertRowid);
   }
 
+  // Уволенных не трогаем: условие is_fired = 0 дублирует проверку в маршруте
+  const updateStmt = db.prepare(`
+    UPDATE employees SET
+      last_name = @last_name, first_name = @first_name, middle_name = @middle_name,
+      full_name_lower = @full_name_lower, birth_date = @birth_date, passport = @passport,
+      phone = @phone, email = @email, address = @address,
+      department_id = @department_id, position_id = @position_id,
+      salary = @salary, hire_date = @hire_date,
+      updated_at = datetime('now')
+    WHERE id = @id AND is_fired = 0`);
+
+  function update(id, data) {
+    const info = updateStmt.run({
+      id,
+      last_name: data.last_name,
+      first_name: data.first_name,
+      middle_name: data.middle_name,
+      full_name_lower: fullNameLower(data),
+      birth_date: data.birth_date,
+      passport: data.passport,
+      phone: data.phone,
+      email: data.email,
+      address: data.address,
+      department_id: data.department_id,
+      position_id: data.position_id,
+      salary: data.salary,
+      hire_date: data.hire_date,
+    });
+    return info.changes ? get(id) : null;
+  }
+
   return {
     get,
     list,
     create,
     departmentExists,
     positionExists,
+    update,
   };
 }
 

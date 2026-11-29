@@ -66,6 +66,23 @@ function employeesRouter(db) {
     }
   });
 
+  router.put('/:id', (req, res) => {
+    const id = parseId(req.params.id);
+    const current = id && repo.get(id);
+    if (!current) return res.status(404).json({ error: 'Сотрудник не найден' });
+    if (current.is_fired) {
+      return res.status(409).json({ error: 'Сотрудник уволен — редактирование запрещено' });
+    }
+
+    const value = parseBody(req, res);
+    if (!value) return undefined;
+    try {
+      return res.json(repo.update(id, value));
+    } catch (err) {
+      return respondSaveError(err, res);
+    }
+  });
+
   return router;
 }
 
